@@ -18,11 +18,9 @@
 <nav id="site-nav" aria-label="Primary navigation">
 <a href="#about" data-en="01 About" data-pl="01 O mnie">01 About</a>
 <a href="#projects" data-en="02 Projects" data-pl="02 Projekty">02 Projects</a>
-<a href="#repositories" data-en="GitHub live" data-pl="GitHub na żywo">GitHub live</a>
 <a href="#skills" data-en="03 Skills" data-pl="03 Umiejętności">03 Skills</a>
 <a href="#thm" data-en="04 THM" data-pl="04 THM">04 THM</a>
-<a href="#writeups" data-en="05 Writeups" data-pl="05 Artykuły">05 Writeups</a>
-<a href="#contact" data-en="06 Contact" data-pl="06 Kontakt">06 Contact</a>
+<a href="#contact" data-en="05 Contact" data-pl="05 Kontakt">05 Contact</a>
 </nav>
 <button id="lang" class="lang" type="button" aria-label="Switch to Polish">PL</button>
 <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
@@ -64,64 +62,23 @@
 <div class="section-label"><span>02</span><b data-en="SELECTED PROJECTS" data-pl="WYBRANE PROJEKTY">SELECTED PROJECTS</b></div>
 <div class="project-controls" role="group" aria-label="Filter projects">
 <button class="filter-chip is-active" type="button" data-project-filter="all" aria-pressed="true" data-en="ALL" data-pl="WSZYSTKIE">ALL</button>
-<button class="filter-chip" type="button" data-project-filter="osint" aria-pressed="false">OSINT</button>
-<button class="filter-chip" type="button" data-project-filter="build" aria-pressed="false" data-en="ENGINEERING" data-pl="INŻYNIERIA">ENGINEERING</button>
 <button class="filter-chip" type="button" data-project-filter="labs" aria-pressed="false" data-en="LABS" data-pl="LABORATORIA">LABS</button>
 </div>
 <div class="project-grid">
-<article class="project featured" data-category="build">
-<div class="project-number">01</div><div class="project-content">
-<div class="micro">PUBLIC REPOSITORY · HARDWARE RESEARCH</div><h3>Magcubic HY300 Pro Recovery</h3>
-<p>Firmware validation and recovery documentation for the Magcubic HY300 Pro projector based on Allwinner H726, including manufacturer update.img integrity checks and recovery paths.</p>
-<div class="tags"><span>Allwinner H726</span><span>Firmware</span><span>Recovery</span><span>Hardware Research</span></div>
-<a class="project-link" href="https://github.com/localhost-sec/Magcubic-HY300-Pro-Allwinner-H726" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY <span>↗</span></a>
-</div><div class="project-arrow" aria-hidden="true">↗</div></article>
-<article class="project" data-category="build">
-<div class="project-number">02</div><div class="project-content">
-<div class="micro">PUBLIC REPOSITORY · SAAS</div><h3>LeadCompass</h3>
-<p>Multi-account SaaS for local-business lead discovery, enrichment, scoring and CRM workflows.</p>
-<div class="tags"><span>SaaS</span><span>Lead Discovery</span><span>Automation</span><span>CRM</span></div>
-<a class="project-link" href="https://github.com/localhost-sec/LeadCompass" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY <span>↗</span></a>
-</div><div class="project-arrow" aria-hidden="true">↗</div></article>
 <article class="project" data-category="labs">
-<div class="project-number">03</div><div class="project-content">
+<div class="project-number">01</div><div class="project-content">
 <div class="micro">SECURITY LAB · WEB · CTF</div><h3>Private CTF Platform</h3>
 <p>A controlled, multi-level vulnerable web environment for security training, challenge development and hands-on testing.</p>
 <div class="tags"><span>Web Security</span><span>CTF</span><span>Lab Work</span></div>
 </div><div class="project-arrow" aria-hidden="true">↗</div></article>
 <article class="project" data-category="labs">
-<div class="project-number">04</div><div class="project-content">
+<div class="project-number">02</div><div class="project-content">
 <div class="micro">AI · SELF-HOSTING</div><h3>Local AI Security Lab</h3>
 <p>Self-hosted experimentation with local language models, containers and security-oriented analysis workflows.</p>
 <div class="tags"><span>Ollama</span><span>Local LLMs</span><span>Docker</span><span>Linux</span></div>
 </div><div class="project-arrow" aria-hidden="true">↗</div></article>
 </div>
-<div class="repo-dashboard" id="repositories">
-  <div class="repo-dashboard-head">
-    <div>
-      <div class="micro" data-en="PUBLIC DATA · GITHUB API" data-pl="PUBLICZNE DANE · GITHUB API">PUBLIC DATA · GITHUB API</div>
-      <h3><span data-en="Repository activity" data-pl="Aktywność repozytoriów">Repository activity</span><span class="accent">.</span></h3>
-      <p data-en="A live view of original public repositories from the localhost-sec GitHub account. Forks of other people's projects are excluded." data-pl="Aktualny widok oryginalnych publicznych repozytoriów konta localhost-sec. Forki projektów innych osób są wykluczone.">A live view of original public repositories from the localhost-sec GitHub account. Forks of other people's projects are excluded.</p>
-    </div>
-    <a class="text-link" href="https://github.com/localhost-sec?tab=repositories" target="_blank" rel="noopener noreferrer" data-en="VIEW ALL REPOSITORIES ↗" data-pl="ZOBACZ WSZYSTKIE REPOZYTORIA ↗">VIEW ALL REPOSITORIES ↗</a>
-  </div>
-  <div class="repo-stats" aria-label="Public GitHub repository metrics">
-    <article><span data-en="ORIGINAL REPOSITORIES" data-pl="ORYGINALNE REPOZYTORIA">ORIGINAL REPOSITORIES</span><strong id="repo-count">—</strong></article>
-    <article><span data-en="TOTAL STARS" data-pl="ŁĄCZNIE GWIAZDEK">TOTAL STARS</span><strong id="repo-stars">—</strong></article>
-    <article><span data-en="FORKS OF YOUR REPOS" data-pl="FORKI TWOICH REPOZYTORIÓW">FORKS OF YOUR REPOS</span><strong id="repo-forks">—</strong></article>
-  </div>
-  <div class="repo-toolbar">
-    <label class="sr-only" for="repo-search" data-en="Search repositories" data-pl="Szukaj repozytoriów">Search repositories</label>
-    <input id="repo-search" type="search" placeholder="Search repositories..." data-en-placeholder="Search repositories..." data-pl-placeholder="Szukaj repozytoriów..." autocomplete="off">
-    <label class="sr-only" for="repo-language" data-en="Filter by language" data-pl="Filtruj według języka">Filter by language</label>
-    <select id="repo-language" aria-label="Filter by programming language">
-      <option value="all" data-en="All languages" data-pl="Wszystkie języki">All languages</option>
-    </select>
-  </div>
-  <p class="repo-status" id="repo-status" role="status" aria-live="polite">Connecting to GitHub…</p>
-  <div class="repo-grid" id="repo-grid"></div>
-  <noscript><p class="muted">JavaScript is required for live repository data. Visit <a href="https://github.com/localhost-sec?tab=repositories">GitHub repositories</a> instead.</p></noscript>
-</div></section>
+</section>
 
 <section id="skills" class="section">
 <div class="section-label"><span>03</span><b data-en="SKILLS & TOOLKIT" data-pl="UMIEJĘTNOŚCI I NARZĘDZIA">SKILLS & TOOLKIT</b></div>
@@ -200,35 +157,12 @@
 </div>
 </section>
 
-<section id="writeups" class="section">
-<div class="section-label"><span>05</span><b data-en="RESEARCH & WRITEUPS" data-pl="BADANIA I MATERIAŁY">RESEARCH & WRITEUPS</b></div>
-<div class="research-intro">
-  <div><h2>Document<br><span>the process.</span></h2></div>
-  <p class="muted" data-en="Technical documentation and project notes from original public repositories. Forked upstream projects are not presented as my own work." data-pl="Dokumentacja techniczna i notatki projektowe z oryginalnych publicznych repozytoriów. Forki cudzych projektów nie są przedstawiane jako moja własna praca.">Technical documentation and project notes from original public repositories. Forked upstream projects are not presented as my own work.</p>
-</div>
-<div class="research-grid">
-  <a class="research-card research-featured" href="https://github.com/localhost-sec/Magcubic-HY300-Pro-Allwinner-H726" target="_blank" rel="noopener noreferrer">
-    <div class="research-card-top"><span>HARDWARE · FIRMWARE</span><span class="public-label">ORIGINAL REPOSITORY</span></div>
-    <h3>Magcubic HY300 Pro / Allwinner H726</h3>
-    <p data-en="Firmware and recovery notes for the HY300 Pro projector, including tested manufacturer update.img, SHA-256 verification and USB recovery documentation." data-pl="Notatki dotyczące firmware i odzyskiwania projektora HY300 Pro, obejmujące przetestowany update.img producenta, weryfikację SHA-256 i dokumentację odzyskiwania przez USB.">Firmware and recovery notes for the HY300 Pro projector, including tested manufacturer update.img, SHA-256 verification and USB recovery documentation.</p>
-    <div class="research-facts"><span>ALLWINNER H726</span><span>UPDATE.IMG</span><span>RECOVERY GUIDES</span></div>
-    <div class="research-open">EXPLORE DOCUMENTATION <span>↗</span></div>
-  </a>
-  <a class="research-card" href="https://github.com/localhost-sec/LeadCompass" target="_blank" rel="noopener noreferrer">
-    <div class="research-card-top"><span>SOFTWARE · SAAS</span><span class="public-label">ORIGINAL REPOSITORY</span></div>
-    <h3>LeadCompass Engineering</h3>
-    <p data-en="Project source, configuration examples, documentation and tests for a multi-account local-business lead discovery and CRM platform." data-pl="Kod projektu, przykładowa konfiguracja, dokumentacja i testy platformy do wyszukiwania leadów lokalnych firm oraz obsługi CRM wielu kont.">Project source, configuration examples, documentation and tests for a multi-account local-business lead discovery and CRM platform.</p>
-    <div class="research-facts"><span>MULTI-ACCOUNT SAAS</span><span>LEAD DISCOVERY</span><span>CRM WORKFLOWS</span></div>
-    <div class="research-open">EXPLORE REPOSITORY <span>↗</span></div>
-  </a>
-</div>
-<p class="research-footnote" data-en="More writeups will appear here as they are published. No placeholder articles or fabricated achievements." data-pl="Kolejne opracowania pojawią się tutaj po publikacji. Bez fikcyjnych artykułów i wymyślonych osiągnięć.">More writeups will appear here as they are published. No placeholder articles or fabricated achievements.</p>
-</section>
+
 
 <section class="section philosophy"><div class="quote-mark">“</div><blockquote>Learn the system.<br>Break it in a lab.<br>Understand why.</blockquote><div class="quote-line"></div></section>
-<section id="contact" class="section contact"><div class="section-label"><span>06</span><b data-en="CONTACT" data-pl="KONTAKT">CONTACT</b></div>
+<section id="contact" class="section contact"><div class="section-label"><span>05</span><b data-en="CONTACT" data-pl="KONTAKT">CONTACT</b></div>
 <div class="contact-inner"><div><div class="micro">OPEN FOR CONNECTIONS</div><h2>Let's build<br><span>something secure.</span></h2></div>
-<div class="contact-actions"><a href="https://github.com/localhost-sec" target="_blank" rel="noreferrer" class="contact-link"><span>GitHub</span><b>↗</b></a><a href="https://tryhackme.com/" target="_blank" rel="noreferrer" class="contact-link"><span>TryHackMe</span><b>↗</b></a></div></div></section>
+<div class="contact-actions"><a href="https://tryhackme.com/" target="_blank" rel="noreferrer" class="contact-link"><span>TryHackMe</span><b>↗</b></a></div></div></section>
 </main>
 <footer><span>MZ.SEC / <span id="current-year">2026</span></span><span>BUILT WITH HTML · CSS · JS</span><span>© MICHAŁ</span></footer>
 <script src="script.js"></script>

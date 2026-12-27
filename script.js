@@ -7,24 +7,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let currentLanguage = root.lang === "pl" ? "pl" : "en";
 
-  const translations = {
-    repoConnecting: { en: "Connecting to GitHub…", pl: "Łączenie z GitHubem…" },
-    repoLoaded: (count) => ({
-      en: `Loaded ${count} public repositories from GitHub.`,
-      pl: `Pobrano ${count} publicznych repozytoriów z GitHuba.`
-    }),
-    repoEmpty: { en: "No repositories match these filters.", pl: "Brak repozytoriów pasujących do filtrów." },
-    repoError: { en: "Live data is unavailable right now. You can still browse the public GitHub profile.", pl: "Dane na żywo są chwilowo niedostępne. Nadal możesz otworzyć publiczny profil GitHub." },
-    repoRateLimit: { en: "GitHub API rate limit reached. Try again later or open the profile directly.", pl: "Osiągnięto limit GitHub API. Spróbuj później lub otwórz profil bezpośrednio." },
-    repoUpdated: { en: "Updated", pl: "Aktualizacja" },
-    repoStars: { en: "stars", pl: "gwiazdek" },
-    repoForks: { en: "forks", pl: "forków" },
-    repoNoDescription: { en: "No description provided.", pl: "Brak opisu repozytorium." },
-    repoView: { en: "OPEN REPOSITORY", pl: "OTWÓRZ REPOZYTORIUM" },
-    repoLanguageAll: { en: "All languages", pl: "Wszystkie języki" },
-    repoNoLanguage: { en: "Not specified", pl: "Nie określono" }
-  };
-
   function setLanguage(language) {
     currentLanguage = language;
     root.lang = language;
@@ -39,13 +21,6 @@
       languageButton.setAttribute("aria-label", language === "en" ? "Switch to Polish" : "Przełącz na angielski");
     }
     renderSkills(activeSkill);
-    if (repositoryLoadState === "loaded") renderRepositories();
-    if (repositoryLoadState === "error" && repoStatus) {
-      repoStatus.textContent = translations[repositoryRateLimited ? "repoRateLimit" : "repoError"][currentLanguage];
-      const fallback = repoGrid?.querySelector(".repo-fallback-link");
-      if (fallback) fallback.textContent = currentLanguage === "pl" ? "Przeglądaj publiczne repozytoria ↗" : "Browse public repositories ↗";
-    }
-    updateLanguageOption();
   }
 
   languageButton?.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "pl" : "en"));
@@ -186,151 +161,7 @@
   });
   renderSkills(activeSkill);
 
-  // Read-only public GitHub API. No personal token is sent to visitors' browsers.
-  const repoEndpoint = "https://api.github.com/users/localhost-sec/repos?per_page=100&sort=updated&type=owner";
-  const repoGrid = document.querySelector("#repo-grid");
-  const repoStatus = document.querySelector("#repo-status");
-  const repoSearch = document.querySelector("#repo-search");
-  const repoLanguage = document.querySelector("#repo-language");
-  const repoCount = document.querySelector("#repo-count");
-  const repoStars = document.querySelector("#repo-stars");
-  const repoForks = document.querySelector("#repo-forks");
-  let repositoryData = [];
-  let repositoryLoadState = "loading";
-  let repositoryRateLimited = false;
 
-  const message = (key) => {
-    const value = translations[key];
-    return typeof value === "function" ? value(repositoryData.length)[currentLanguage] : value[currentLanguage];
-  };
-  function updateLanguageOption() {
-    if (!repoLanguage) return;
-    const allOption = repoLanguage.querySelector('option[value="all"]');
-    if (allOption) allOption.textContent = translations.repoLanguageAll[currentLanguage];
-  }
-  function makeRepoCard(repository) {
-    const card = document.createElement("article");
-    card.className = "repo-card";
-    const top = document.createElement("div");
-    top.className = "repo-card-top";
-    const kind = document.createElement("span");
-    kind.textContent = currentLanguage === "pl" ? "ORYGINALNE" : "ORIGINAL";
-    const updated = document.createElement("span");
-    const date = new Date(repository.updated_at);
-    const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(currentLanguage === "pl" ? "pl-PL" : "en-US", { year: "numeric", month: "short", day: "numeric" });
-    updated.textContent = dateText ? `${translations.repoUpdated[currentLanguage]} · ${dateText}` : "";
-    top.append(kind, updated);
-
-    const title = document.createElement("h4");
-    const link = document.createElement("a");
-    link.href = `https://github.com/localhost-sec/${encodeURIComponent(repository.name)}`;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = repository.name;
-    title.append(link);
-
-    const description = document.createElement("p");
-    description.textContent = repository.description || translations.repoNoDescription[currentLanguage];
-
-    const footer = document.createElement("div");
-    footer.className = "repo-card-footer";
-    const language = document.createElement("span");
-    language.className = "repo-language-pill";
-    language.textContent = repository.language || translations.repoNoLanguage[currentLanguage];
-    const meta = document.createElement("span");
-    meta.className = "repo-meta";
-    meta.textContent = `★ ${repository.stargazers_count || 0} · 🍴 ${repository.forks_count || 0}`;
-    footer.append(language, meta);
-
-    const action = document.createElement("a");
-    action.className = "repo-card-action";
-    action.href = link.href;
-    action.target = "_blank";
-    action.rel = "noopener noreferrer";
-    action.textContent = translations.repoView[currentLanguage] + " ↗";
-    card.append(top, title, description, footer, action);
-    return card;
-  }
-  function renderRepositories() {
-    if (!repoGrid || repositoryLoadState !== "loaded") return;
-    const query = (repoSearch?.value || "").trim().toLowerCase();
-    const language = repoLanguage?.value || "all";
-    const filtered = repositoryData.filter((repository) => {
-      const matchesLanguage = language === "all" || (repository.language || "") === language;
-      const matchesQuery = !query ||
-        [repository.name, repository.description || "", repository.language || ""].join(" ").toLowerCase().includes(query);
-      return matchesLanguage && matchesQuery;
-    });
-    repoGrid.replaceChildren();
-    filtered.forEach((repository) => repoGrid.append(makeRepoCard(repository)));
-    if (repoStatus && repositoryData.length) {
-      repoStatus.textContent = filtered.length ? message("repoLoaded") : message("repoEmpty");
-    }
-  }
-  repoSearch?.addEventListener("input", renderRepositories);
-  repoLanguage?.addEventListener("change", renderRepositories);
-
-  async function loadRepositories() {
-    if (!repoGrid || !repoStatus) return;
-    repoStatus.textContent = message("repoConnecting");
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(repoEndpoint, {
-        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-        signal: controller.signal
-      });
-      if (response.status === 403 || response.status === 429) {
-        throw new Error("rate_limit");
-      }
-      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-      const data = await response.json();
-      if (!Array.isArray(data)) throw new Error("Unexpected GitHub API response");
-      repositoryData = data.filter((item) =>
-        item && item.fork === false && typeof item.name === "string" && /^[A-Za-z0-9._-]+$/.test(item.name)
-      );
-      repositoryLoadState = "loaded";
-      const stars = repositoryData.reduce((sum, item) => sum + (Number(item.stargazers_count) || 0), 0);
-      const forks = repositoryData.reduce((sum, item) => sum + (Number(item.forks_count) || 0), 0);
-      if (repoCount) repoCount.textContent = repositoryData.length.toLocaleString();
-      if (repoStars) repoStars.textContent = stars.toLocaleString();
-      if (repoForks) repoForks.textContent = forks.toLocaleString();
-
-      if (repoLanguage) {
-        const languages = [...new Set(repositoryData.map((item) => item.language).filter(Boolean))]
-          .sort((a,b) => a.localeCompare(b));
-        repoLanguage.replaceChildren();
-        const all = document.createElement("option");
-        all.value = "all";
-        all.textContent = translations.repoLanguageAll[currentLanguage];
-        repoLanguage.append(all);
-        languages.forEach((name) => {
-          const option = document.createElement("option");
-          option.value = name;
-          option.textContent = name;
-          repoLanguage.append(option);
-        });
-      }
-      renderRepositories();
-    } catch (error) {
-      console.warn("Unable to load public GitHub repositories:", error);
-      repositoryLoadState = "error";
-      repositoryRateLimited = error.message === "rate_limit";
-      repoStatus.textContent = translations[repositoryRateLimited ? "repoRateLimit" : "repoError"][currentLanguage];
-      if (repoGrid) {
-        const link = document.createElement("a");
-        link.href = "https://github.com/localhost-sec?tab=repositories";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "repo-fallback-link";
-        link.textContent = currentLanguage === "pl" ? "Przeglądaj publiczne repozytoria ↗" : "Browse public repositories ↗";
-        repoGrid.replaceChildren(link);
-      }
-    } finally {
-      window.clearTimeout(timeout);
-    }
-  }
-  loadRepositories();
 
   const updateProgress = () => {
     if (!progress) return;
@@ -346,7 +177,7 @@
   if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 
   if (!reducedMotion && "IntersectionObserver" in window) {
-    const revealTargets = document.querySelectorAll(".section, .hero-grid, .project, .repo-dashboard, .ctf-card, .research-card");
+    const revealTargets = document.querySelectorAll(".section, .hero-grid, .project, .ctf-card");
     revealTargets.forEach((element) => element.classList.add("reveal"));
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {

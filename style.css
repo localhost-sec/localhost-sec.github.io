@@ -20,10 +20,7 @@ html { scroll-padding-top: 88px; }
 .filter-chip { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 8px 11px; cursor: pointer; font: 500 9px "IBM Plex Mono", monospace; letter-spacing: .08em; transition: .2s; }
 .filter-chip:hover, .filter-chip.is-active { color: var(--accent); border-color: var(--accent); background: rgba(102,246,165,.055); }
 .project.is-filtered-out { display: none; }
-.project-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: var(--accent); text-decoration: none; font: 600 9px "IBM Plex Mono", monospace; letter-spacing: .08em; }
-.project-link span { transition: transform .2s; }
-.project-link:hover span { transform: translate(3px,-3px); }
-.project-link:focus-visible, .button:focus-visible, .contact-link:focus-visible, .writeup:focus-visible, .filter-chip:focus-visible, .lang:focus-visible, .menu-toggle:focus-visible, .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.button:focus-visible, .contact-link:focus-visible, .writeup:focus-visible, .filter-chip:focus-visible, .lang:focus-visible, .menu-toggle:focus-visible, .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .identity-card { margin-top: 0; align-self: start; }
 .thm-side { display: flex; flex-direction: column; padding: 32px 35px; border-left: 1px solid var(--line); background: #080b0f; }
 .profile-links { padding: 0 0 22px; border-bottom: 1px solid var(--line); }
@@ -46,41 +43,9 @@ html { scroll-padding-top: 88px; }
 @media (hover: none), (max-width: 800px) { .cursor-glow { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .menu-toggle span, .project-link span { transition: none; }
+  .menu-toggle span { transition: none; }
 }
 
-
-/* Live repository explorer */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.repo-dashboard { margin-top: 85px; padding-top: 35px; border-top: 1px solid var(--line); scroll-margin-top: 95px; }
-.repo-dashboard-head { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:26px; }
-.repo-dashboard-head h3 { margin:8px 0 6px; font-size:clamp(25px,3vw,38px); letter-spacing:-.05em; }
-.repo-dashboard-head p { margin:0; max-width:620px; color:var(--muted); font-size:13px; }
-.text-link,.repo-card-action,.profile-cta { color:var(--accent); text-decoration:none; font:600 9px "IBM Plex Mono",monospace; letter-spacing:.06em; white-space:nowrap; }
-.text-link:hover,.repo-card-action:hover,.profile-cta:hover { text-decoration:underline; text-underline-offset:4px; }
-.repo-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
-.repo-stats article { display:flex; flex-direction:column; gap:7px; padding:17px 19px; border:1px solid var(--line); background:var(--panel); }
-.repo-stats span { color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.07em; }
-.repo-stats strong { color:var(--accent); font:500 27px "IBM Plex Mono",monospace; }
-.repo-toolbar { display:grid; grid-template-columns:minmax(180px,1fr) 180px; gap:10px; align-items:center; }
-.repo-toolbar input,.repo-toolbar select { width:100%; min-height:40px; padding:0 12px; color:var(--text); background:#080b0f; border:1px solid var(--line); border-radius:0; font:11px "IBM Plex Mono",monospace; }
-.repo-toolbar input::placeholder { color:#687480; }
-.repo-toolbar input:focus,.repo-toolbar select:focus { outline:2px solid var(--accent); outline-offset:2px; }
-.repo-status { min-height:18px; margin:16px 0 12px; color:#7f8b96; font:10px "IBM Plex Mono",monospace; }
-.repo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.repo-card { display:flex; flex-direction:column; min-height:210px; padding:18px; background:var(--panel); border:1px solid var(--line); transition:border-color .2s,transform .2s; }
-.repo-card:hover { border-color:#3b4855; transform:translateY(-2px); }
-.repo-card-top,.repo-card-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.repo-card-top { color:#75818d; font:8px "IBM Plex Mono",monospace; text-transform:uppercase; }
-.repo-card h4 { margin:17px 0 7px; font:600 17px "IBM Plex Mono",monospace; overflow-wrap:anywhere; }
-.repo-card h4 a { color:var(--text); text-decoration:none; }
-.repo-card h4 a:hover { color:var(--accent); }
-.repo-card p { margin:0 0 16px; color:var(--muted); font-size:12px; line-height:1.55; }
-.repo-card-footer { margin-top:auto; padding-top:13px; border-top:1px solid var(--line); }
-.repo-language-pill { padding:4px 7px; border:1px solid #29343e; color:#aab5bf; font:9px "IBM Plex Mono",monospace; }
-.repo-meta { color:#7f8b96; font:9px "IBM Plex Mono",monospace; }
-.repo-card-action { margin-top:13px; }
-.repo-fallback-link { color:var(--accent); font:11px "IBM Plex Mono",monospace; }
 
 /* Interactive skill map */
 .skill-intro { max-width:440px; }
@@ -140,49 +105,23 @@ html { scroll-padding-top: 88px; }
 .roadmap-step.is-next .roadmap-node { border-color:#8795a1; }
 
 /* Published research library */
-.research-intro { display:grid; grid-template-columns:.8fr 1.2fr; gap:100px; align-items:end; margin-bottom:35px; }
-.research-intro h2 { margin:0; font-size:clamp(40px,5vw,66px); line-height:.98; letter-spacing:-.06em; }
-.research-intro h2 span { color:#707c87; }
-.research-intro > p { max-width:560px; margin:0; }
-.research-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
-.research-card { display:flex; flex-direction:column; min-height:300px; padding:26px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; transition:border-color .2s,transform .2s; }
-.research-card:hover { border-color:#3b4855; transform:translateY(-3px); }
-.research-card-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--accent); font:9px "IBM Plex Mono",monospace; }
-.public-label { color:#687580; }
-.research-card h3 { margin:26px 0 9px; font-size:27px; letter-spacing:-.04em; }
-.research-card p { margin:0; color:var(--muted); font-size:13px; }
-.research-facts { display:flex; flex-wrap:wrap; gap:18px; margin-top:23px; padding-top:15px; border-top:1px solid var(--line); color:#7f8b96; font:9px "IBM Plex Mono",monospace; }
-.research-facts strong { color:var(--accent); font-size:15px; font-weight:500; margin-right:4px; }
-.research-open { display:flex; justify-content:space-between; margin-top:auto; padding-top:23px; color:var(--accent); font:600 9px "IBM Plex Mono",monospace; }
-.research-footnote { margin:18px 0 0; color:#687580; font:10px "IBM Plex Mono",monospace; }
 @media (max-width: 1000px) {
   .nav nav { gap:14px; }
   .nav nav a { font-size:10px; }
-  .repo-toolbar { grid-template-columns:1fr 180px; }
 }
 @media (max-width: 800px) {
-  .repo-dashboard { margin-top:60px; }
-  .repo-dashboard-head { align-items:flex-start; flex-direction:column; gap:15px; }
-  .repo-stats { gap:7px; }
-  .repo-stats article { padding:13px; }
-  .repo-stats span { font-size:8px; }
-  .repo-stats strong { font-size:22px; }
-  .repo-toolbar { grid-template-columns:1fr; }
-  .repo-grid,.ctf-grid,.research-grid { grid-template-columns:1fr; }
+  .ctf-grid { grid-template-columns:1fr; }
   .skill-tabs { grid-template-columns:repeat(2,1fr); }
   .skill-tab:nth-child(2) { border-right:0; }
   .skill-tab:nth-child(-n+2) { border-bottom:1px solid var(--line); }
   .skill-panel { padding:22px; }
-  .ctf-heading,.research-intro { grid-template-columns:1fr; gap:20px; }
+  .ctf-heading { grid-template-columns:1fr; gap:20px; }
   .ctf-card-featured { grid-row:auto; }
   .roadmap-head { align-items:flex-start; flex-direction:column; }
   .roadmap-steps { grid-template-columns:repeat(2,1fr); }
   .thm-badge { overflow-x:auto; }
 }
 @media (max-width: 430px) {
-  .repo-stats { grid-template-columns:1fr; }
-  .repo-stats article { flex-direction:row; align-items:center; justify-content:space-between; }
-  .repo-stats strong { font-size:19px; }
   .skill-panel-head { align-items:flex-start; }
   .skill-visual { flex-basis:64px; width:64px; height:64px; font-size:14px; }
   .skill-visual:before { inset:7px -5px; }
