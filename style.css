@@ -62,12 +62,10 @@ html { scroll-padding-top: 88px; }
 .repo-stats article { display:flex; flex-direction:column; gap:7px; padding:17px 19px; border:1px solid var(--line); background:var(--panel); }
 .repo-stats span { color:var(--muted); font:9px "IBM Plex Mono",monospace; letter-spacing:.07em; }
 .repo-stats strong { color:var(--accent); font:500 27px "IBM Plex Mono",monospace; }
-.repo-toolbar { display:grid; grid-template-columns:minmax(180px,1fr) 180px auto; gap:10px; align-items:center; }
+.repo-toolbar { display:grid; grid-template-columns:minmax(180px,1fr) 180px; gap:10px; align-items:center; }
 .repo-toolbar input,.repo-toolbar select { width:100%; min-height:40px; padding:0 12px; color:var(--text); background:#080b0f; border:1px solid var(--line); border-radius:0; font:11px "IBM Plex Mono",monospace; }
 .repo-toolbar input::placeholder { color:#687480; }
 .repo-toolbar input:focus,.repo-toolbar select:focus { outline:2px solid var(--accent); outline-offset:2px; }
-.repo-scope { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
-.repo-scope .filter-chip { padding:9px 10px; }
 .repo-status { min-height:18px; margin:16px 0 12px; color:#7f8b96; font:10px "IBM Plex Mono",monospace; }
 .repo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .repo-card { display:flex; flex-direction:column; min-height:210px; padding:18px; background:var(--panel); border:1px solid var(--line); transition:border-color .2s,transform .2s; }
@@ -161,7 +159,6 @@ html { scroll-padding-top: 88px; }
   .nav nav { gap:14px; }
   .nav nav a { font-size:10px; }
   .repo-toolbar { grid-template-columns:1fr 180px; }
-  .repo-scope { grid-column:1/-1; justify-content:flex-start; }
 }
 @media (max-width: 800px) {
   .repo-dashboard { margin-top:60px; }
@@ -171,7 +168,6 @@ html { scroll-padding-top: 88px; }
   .repo-stats span { font-size:8px; }
   .repo-stats strong { font-size:22px; }
   .repo-toolbar { grid-template-columns:1fr; }
-  .repo-scope { grid-column:auto; }
   .repo-grid,.ctf-grid,.research-grid { grid-template-columns:1fr; }
   .skill-tabs { grid-template-columns:repeat(2,1fr); }
   .skill-tab:nth-child(2) { border-right:0; }

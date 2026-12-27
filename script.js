@@ -195,11 +195,9 @@
   const repoCount = document.querySelector("#repo-count");
   const repoStars = document.querySelector("#repo-stars");
   const repoForks = document.querySelector("#repo-forks");
-  const repoScopeButtons = [...document.querySelectorAll("[data-repo-scope]")];
   let repositoryData = [];
   let repositoryLoadState = "loading";
   let repositoryRateLimited = false;
-  let activeRepoScope = "all";
 
   const message = (key) => {
     const value = translations[key];
@@ -216,7 +214,7 @@
     const top = document.createElement("div");
     top.className = "repo-card-top";
     const kind = document.createElement("span");
-    kind.textContent = repository.fork ? (currentLanguage === "pl" ? "FORK" : "FORK") : (currentLanguage === "pl" ? "WŁASNE" : "SOURCE");
+    kind.textContent = currentLanguage === "pl" ? "ORYGINALNE" : "ORIGINAL";
     const updated = document.createElement("span");
     const date = new Date(repository.updated_at);
     const dateText = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(currentLanguage === "pl" ? "pl-PL" : "en-US", { year: "numeric", month: "short", day: "numeric" });
@@ -258,13 +256,10 @@
     const query = (repoSearch?.value || "").trim().toLowerCase();
     const language = repoLanguage?.value || "all";
     const filtered = repositoryData.filter((repository) => {
-      const matchesScope = activeRepoScope === "all" ||
-        (activeRepoScope === "source" && !repository.fork) ||
-        (activeRepoScope === "forks" && repository.fork);
       const matchesLanguage = language === "all" || (repository.language || "") === language;
       const matchesQuery = !query ||
         [repository.name, repository.description || "", repository.language || ""].join(" ").toLowerCase().includes(query);
-      return matchesScope && matchesLanguage && matchesQuery;
+      return matchesLanguage && matchesQuery;
     });
     repoGrid.replaceChildren();
     filtered.forEach((repository) => repoGrid.append(makeRepoCard(repository)));
@@ -272,17 +267,6 @@
       repoStatus.textContent = filtered.length ? message("repoLoaded") : message("repoEmpty");
     }
   }
-  repoScopeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      activeRepoScope = button.dataset.repoScope;
-      repoScopeButtons.forEach((candidate) => {
-        const selected = candidate === button;
-        candidate.classList.toggle("is-active", selected);
-        candidate.setAttribute("aria-pressed", String(selected));
-      });
-      renderRepositories();
-    });
-  });
   repoSearch?.addEventListener("input", renderRepositories);
   repoLanguage?.addEventListener("change", renderRepositories);
 
@@ -303,7 +287,7 @@
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error("Unexpected GitHub API response");
       repositoryData = data.filter((item) =>
-        item && typeof item.name === "string" && /^[A-Za-z0-9._-]+$/.test(item.name)
+        item && item.fork === false && typeof item.name === "string" && /^[A-Za-z0-9._-]+$/.test(item.name)
       );
       repositoryLoadState = "loaded";
       const stars = repositoryData.reduce((sum, item) => sum + (Number(item.stargazers_count) || 0), 0);
