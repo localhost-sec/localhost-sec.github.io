@@ -39,7 +39,12 @@
       languageButton.setAttribute("aria-label", language === "en" ? "Switch to Polish" : "Przełącz na angielski");
     }
     renderSkills(activeSkill);
-    renderRepositories();
+    if (repositoryLoadState === "loaded") renderRepositories();
+    if (repositoryLoadState === "error" && repoStatus) {
+      repoStatus.textContent = translations[repositoryRateLimited ? "repoRateLimit" : "repoError"][currentLanguage];
+      const fallback = repoGrid?.querySelector(".repo-fallback-link");
+      if (fallback) fallback.textContent = currentLanguage === "pl" ? "Przeglądaj publiczne repozytoria ↗" : "Browse public repositories ↗";
+    }
     updateLanguageOption();
   }
 
@@ -192,6 +197,8 @@
   const repoForks = document.querySelector("#repo-forks");
   const repoScopeButtons = [...document.querySelectorAll("[data-repo-scope]")];
   let repositoryData = [];
+  let repositoryLoadState = "loading";
+  let repositoryRateLimited = false;
   let activeRepoScope = "all";
 
   const message = (key) => {
@@ -247,7 +254,7 @@
     return card;
   }
   function renderRepositories() {
-    if (!repoGrid) return;
+    if (!repoGrid || repositoryLoadState !== "loaded") return;
     const query = (repoSearch?.value || "").trim().toLowerCase();
     const language = repoLanguage?.value || "all";
     const filtered = repositoryData.filter((repository) => {
@@ -298,6 +305,7 @@
       repositoryData = data.filter((item) =>
         item && typeof item.name === "string" && /^[A-Za-z0-9._-]+$/.test(item.name)
       );
+      repositoryLoadState = "loaded";
       const stars = repositoryData.reduce((sum, item) => sum + (Number(item.stargazers_count) || 0), 0);
       const forks = repositoryData.reduce((sum, item) => sum + (Number(item.forks_count) || 0), 0);
       if (repoCount) repoCount.textContent = repositoryData.length.toLocaleString();
@@ -322,8 +330,9 @@
       renderRepositories();
     } catch (error) {
       console.warn("Unable to load public GitHub repositories:", error);
-      const rateLimited = error.message === "rate_limit";
-      repoStatus.textContent = translations[rateLimited ? "repoRateLimit" : "repoError"][currentLanguage];
+      repositoryLoadState = "error";
+      repositoryRateLimited = error.message === "rate_limit";
+      repoStatus.textContent = translations[repositoryRateLimited ? "repoRateLimit" : "repoError"][currentLanguage];
       if (repoGrid) {
         const link = document.createElement("a");
         link.href = "https://github.com/localhost-sec?tab=repositories";
