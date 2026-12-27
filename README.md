@@ -5,7 +5,7 @@ Personal portfolio for Michał / `localhost.exe`, published with GitHub Pages.
 ## Features
 
 - Terminal-inspired responsive layout with accessible mobile navigation.
-- English-only interface.
+- English / Polish interface toggle.
 - Selected security-lab and learning project summaries.
 - Interactive skill-category explorer; it displays tools and learning areas rather than self-assigned proficiency scores.
 - TryHackMe live badge linked to the `32bit.me` profile and other CTF / learning profiles.
