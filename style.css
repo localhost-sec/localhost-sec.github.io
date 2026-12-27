@@ -89,7 +89,30 @@ html { scroll-padding-top: 88px; }
 .ctf-card-bottom a { color:var(--accent); text-decoration:none; font:600 9px "IBM Plex Mono",monospace; }
 .ctf-card-bottom a:hover { text-decoration:underline; text-underline-offset:4px; }
 .ctf-card-featured .thm-badge-panel { margin-top:22px; }
-.ctf-card-featured .profile-cta { margin-top:22px; }
+.ctf-card-featured .thm-profile-button { margin-top:22px; }
+.thm-profile-button {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  width:fit-content;
+  padding:12px 17px;
+  border:1px solid #34404b;
+  background:transparent;
+  color:var(--text);
+  font:500 11px "IBM Plex Mono",monospace;
+  line-height:1.6;
+  text-decoration:none !important;
+  transition:.2s;
+}
+.thm-profile-button:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+  text-decoration:none !important;
+  transform:translateY(-2px);
+}
+.thm-profile-button span { display:inline-block; transition:transform .2s; }
+.thm-profile-button:hover span { transform:translate(3px,-3px); }
+.thm-profile-button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .learning-roadmap { margin-top:30px; padding:25px; border:1px solid var(--line); background:#080b0f; }
 .roadmap-head { display:flex; align-items:baseline; justify-content:space-between; gap:15px; padding-bottom:15px; border-bottom:1px solid var(--line); }
 .roadmap-head p { color:var(--muted); font-size:10px; margin:0; }
