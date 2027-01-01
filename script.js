@@ -40,7 +40,6 @@
   siteNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
 
-  // Curated project category filters.
   const projectFilters = [...document.querySelectorAll("[data-project-filter]")];
   const projects = [...document.querySelectorAll(".project[data-category]")];
   projectFilters.forEach((button) => {
@@ -57,7 +56,6 @@
     });
   });
 
-  // Interactive toolkit explorer. It intentionally shows topics, not claimed proficiency ratings.
   const skillCatalog = {
     offensive: {
       kicker: "01 / OFFENSIVE SECURITY",
@@ -160,8 +158,6 @@
     });
   });
   renderSkills(activeSkill);
-
-
 
   const updateProgress = () => {
     if (!progress) return;
